@@ -21,6 +21,7 @@
             background-color: var(--parchment);
             color: var(--earth-brown);
             scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
         }
 
         h1, h2, h3 {
@@ -33,58 +34,55 @@
 
         /* Madhubani Border Decoration */
         .madhubani-border {
-            border: 12px solid transparent;
+            border: 8px solid transparent;
             border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0 0 L50 50 L100 0 L50 10 L0 0 Z' fill='%23800000'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23FF9933'/%3E%3C/svg%3E") 30 stretch;
         }
 
+        @media (min-width: 768px) {
+            .madhubani-border {
+                border: 12px solid transparent;
+                border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0 0 L50 50 L100 0 L50 10 L0 0 Z' fill='%23800000'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23FF9933'/%3E%3C/svg%3E") 30 stretch;
+            }
+        }
+
         .hero-gradient {
-            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://i.pinimg.com/736x/7d/c9/36/7dc9367a277d189a2fe911f7bc79dfb0.jpg');
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://i.pinimg.com/736x/7d/c9/36/7dc9367a277d189a2fe911f7bc79dfb0.jpg');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
+            background-attachment: scroll; /* Better for mobile performance */
+        }
+
+        @media (min-width: 768px) {
+            .hero-gradient {
+                background-attachment: fixed;
+            }
         }
 
         .btn-primary {
             background-color: var(--maroon);
             color: white;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(128, 0, 0, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(128, 0, 0, 0.2);
             display: inline-flex;
             align-items: center;
             justify-content: center;
         }
 
-        .btn-primary:hover {
-            background-color: var(--saffron);
-            transform: translateY(-2px);
-        }
-
-        /* Modal Styles */
-        #menuModal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            inset: 0;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(5px);
+        .btn-primary:active {
+            transform: scale(0.96);
         }
 
         .pattern-bg {
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 30c0-11 9-20 20-20m-40 0c11 0 20 9 20 20m0 0c0 11-9 20-20 20m40 0c-11 0-20-9-20-20' stroke='%23800000' stroke-width='0.5' fill='none' opacity='0.1'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 30c0-11 9-20 20-20m-40 0c11 0 20 9 20 20m0 0c0 11-9 20-20 20m40 0c-11 0-20-9-20-20' stroke='%23800000' stroke-width='0.5' fill='none' opacity='0.05'/%3E%3C/svg%3E");
         }
 
-        /* New Menu Card Flourish */
         .menu-card {
             background: white;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        .menu-card:hover {
-            transform: translateY(-8px);
+            transition: transform 0.4s ease;
         }
 
         .spin-slow {
-            animation: spin 20s linear infinite;
+            animation: spin 30s linear infinite;
         }
 
         @keyframes spin {
@@ -96,170 +94,153 @@
 <body class="pattern-bg">
 
     <!-- Header / Nav -->
-    <nav class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-orange-100 py-2 px-6">
+    <nav class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-orange-100 py-3 px-4 md:px-6">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-4">
-                <div class="flex items-center gap-3 border-r border-stone-200 pr-4">
-                    <img src="https://aniketvermawork-beep.github.io/logo/image.png" alt="India Food Court Logo" class="h-14 w-auto object-contain">
-                </div>
-                <div>
-                    <span class="block font-bold text-xl leading-none text-[#800000] tracking-tight">INDIA FOOD COURT</span>
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-orange-600 font-semibold">Ministry of Rural Development</span>
+            <div class="flex items-center gap-2 md:gap-4">
+                <img src="https://aniketvermawork-beep.github.io/logo/image.png" alt="Logo" class="h-10 md:h-14 w-auto object-contain">
+                <div class="border-l border-stone-200 pl-2 md:pl-4">
+                    <span class="block font-bold text-base md:text-xl leading-none text-[#800000] tracking-tight">INDIA FOOD COURT</span>
+                    <span class="text-[8px] md:text-[10px] uppercase tracking-wider text-orange-600 font-semibold">Ministry of Rural Development</span>
                 </div>
             </div>
-            <div class="hidden md:flex gap-8 font-medium text-xs uppercase tracking-widest text-stone-600">
-                <a href="#dates" class="hover:text-orange-600 transition-colors">Schedule</a>
-                <a href="#menu" class="hover:text-orange-600 transition-colors">Menu</a>
-            </div>
-            <button onclick="openMenu()" class="btn-primary px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">
-                Digital Menu
+            <button onclick="openMenu()" class="btn-primary px-4 py-2 md:px-6 md:py-2.5 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-wider">
+                Menu
             </button>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="relative h-[90vh] flex items-center justify-center text-center px-6 hero-gradient">
-        <div class="max-w-4xl madhubani-border p-10 md:p-20 bg-black/20 backdrop-blur-[2px] border border-white/20">
-            <div class="inline-block bg-orange-500 text-white px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-6 shadow-xl">
+    <section class="relative min-h-[85vh] flex items-center justify-center text-center px-4 md:px-6 hero-gradient overflow-hidden">
+        <div class="max-w-4xl w-full madhubani-border p-6 md:p-20 bg-black/30 backdrop-blur-[2px] border border-white/10">
+            <div class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase mb-4 md:mb-6">
                 Official Event 2026
             </div>
-            <h1 class="text-5xl md:text-8xl text-white mb-6 drop-shadow-2xl">INDIA FOOD COURT</h1>
-            <p class="text-xl md:text-3xl text-orange-100 font-light mb-4 serif-body italic">
+            <h1 class="text-4xl md:text-8xl text-white mb-4 md:mb-6 leading-tight">INDIA FOOD COURT</h1>
+            <p class="text-lg md:text-3xl text-orange-100 font-light mb-4 serif-body italic leading-relaxed">
                 A Celebration of Rural Flavours & Authentic Regional Cuisines
             </p>
-            <p class="text-white/90 tracking-[0.3em] uppercase text-sm mb-10 font-medium">
+            <p class="text-white/80 tracking-[0.2em] md:tracking-[0.3em] uppercase text-[10px] md:text-sm mb-8 md:mb-10 font-medium">
                 Ministry of Rural Development Initiative
             </p>
-            <div class="flex flex-col md:flex-row gap-4 justify-center">
-                <button onclick="openMenu()" class="btn-primary text-lg px-12 py-5 rounded-xl flex items-center justify-center gap-3">
-                    <i data-lucide="file-text"></i> Click to Check Menu
+            <div class="flex justify-center">
+                <button onclick="openMenu()" class="btn-primary w-full md:w-auto text-base md:text-lg px-8 py-4 md:px-12 md:py-5 rounded-xl flex items-center justify-center gap-3">
+                    <i data-lucide="file-text" class="w-5 h-5"></i> View Digital Menu
                 </button>
             </div>
         </div>
     </section>
 
     <!-- Dates & Venue Banner -->
-    <section id="dates" class="bg-orange-50 border-y border-orange-200 py-16 px-6">
-        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-around items-center gap-8 text-center">
+    <section id="dates" class="bg-orange-50 border-y border-orange-200 py-10 md:py-16 px-6">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div class="flex flex-col items-center">
-                <i data-lucide="calendar" class="text-maroon mb-2"></i>
-                <h4 class="text-stone-500 uppercase text-xs tracking-widest mb-1">Event Dates</h4>
-                <p class="text-3xl font-bold text-maroon">10th Feb — 26th Feb, 2026</p>
+                <i data-lucide="calendar" class="text-maroon mb-2 w-5 h-5 md:w-6 md:h-6"></i>
+                <h4 class="text-stone-500 uppercase text-[10px] tracking-widest mb-1 font-bold">Event Dates</h4>
+                <p class="text-xl md:text-3xl font-bold text-maroon">10 — 26 Feb, 2026</p>
             </div>
-            <div class="h-16 w-px bg-orange-200 hidden md:block"></div>
-            <div class="flex flex-col items-center">
-                <i data-lucide="map-pin" class="text-maroon mb-2"></i>
-                <h4 class="text-stone-500 uppercase text-xs tracking-widest mb-1">Venue</h4>
-                <p class="text-3xl font-bold text-maroon">Leisure Valley, Gurugram</p>
+            <div class="hidden md:block absolute h-16 w-px bg-orange-200 left-1/3"></div>
+            <div class="flex flex-col items-center border-y md:border-y-0 md:border-x border-orange-200 py-6 md:py-0">
+                <i data-lucide="map-pin" class="text-maroon mb-2 w-5 h-5 md:w-6 md:h-6"></i>
+                <h4 class="text-stone-500 uppercase text-[10px] tracking-widest mb-1 font-bold">Venue</h4>
+                <p class="text-xl md:text-3xl font-bold text-maroon">Leisure Valley, GGN</p>
             </div>
-            <div class="h-16 w-px bg-orange-200 hidden md:block"></div>
             <div class="flex flex-col items-center">
-                <i data-lucide="clock" class="text-maroon mb-2"></i>
-                <h4 class="text-stone-500 uppercase text-xs tracking-widest mb-1">Timings</h4>
-                <p class="text-3xl font-bold text-maroon">11:00 AM — 10:00 PM</p>
+                <i data-lucide="clock" class="text-maroon mb-2 w-5 h-5 md:w-6 md:h-6"></i>
+                <h4 class="text-stone-500 uppercase text-[10px] tracking-widest mb-1 font-bold">Timings</h4>
+                <p class="text-xl md:text-3xl font-bold text-maroon">11 AM — 10 PM</p>
             </div>
         </div>
     </section>
 
     <!-- Enhanced Menu Section -->
-    <section id="menu" class="py-32 px-6 bg-[#FCF9F2] relative overflow-hidden">
-        <!-- Floating Elements -->
-        <div class="absolute top-0 right-0 spin-slow opacity-[0.03] pointer-events-none translate-x-1/4 -translate-y-1/4">
-            <svg width="800" height="800" viewBox="0 0 100 100" class="text-maroon">
+    <section id="menu" class="py-20 md:py-32 px-4 md:px-6 bg-[#FCF9F2] relative overflow-hidden">
+        <div class="absolute top-0 right-0 spin-slow opacity-[0.05] pointer-events-none translate-x-1/4 -translate-y-1/4">
+            <svg width="600" height="600" viewBox="0 0 100 100" class="text-maroon">
                 <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 2"/>
-                <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="0.2"/>
-                <path d="M50 0 L50 100 M0 50 L100 50" stroke="currentColor" stroke-width="0.1"/>
             </svg>
         </div>
 
         <div class="max-w-5xl mx-auto relative z-10">
-            <div class="menu-card bg-white p-8 md:p-20 rounded-[2.5rem] shadow-[0_20px_50px_rgba(128,0,0,0.1)] border border-orange-100/50 flex flex-col items-center text-center">
+            <div class="menu-card bg-white p-6 md:p-20 rounded-[2rem] md:rounded-[2.5rem] shadow-xl border border-orange-100/50 flex flex-col items-center text-center">
                 
-                <!-- Badge -->
-                <div class="mb-8 flex items-center gap-3">
-                    <span class="h-px w-8 bg-orange-300"></span>
-                    <span class="text-xs font-bold text-orange-600 uppercase tracking-[0.4em]">Gastronomy of India</span>
-                    <span class="h-px w-8 bg-orange-300"></span>
+                <div class="mb-6 md:mb-8 flex items-center gap-2 md:gap-3">
+                    <span class="h-px w-6 md:w-8 bg-orange-300"></span>
+                    <span class="text-[10px] font-bold text-orange-600 uppercase tracking-[0.3em]">Gastronomy of India</span>
+                    <span class="h-px w-6 md:w-8 bg-orange-300"></span>
                 </div>
 
-                <!-- Icon Cluster -->
-                <div class="relative mb-12">
-                    <div class="w-24 h-24 bg-maroon rounded-full flex items-center justify-center text-white shadow-2xl relative z-10">
-                        <i data-lucide="utensils-crossed" class="w-10 h-10"></i>
+                <div class="relative mb-8 md:mb-12">
+                    <div class="w-16 h-16 md:w-24 md:h-24 bg-maroon rounded-full flex items-center justify-center text-white shadow-xl relative z-10">
+                        <i data-lucide="utensils-crossed" class="w-8 h-8 md:w-10 md:h-10"></i>
                     </div>
-                    <div class="absolute -inset-4 bg-orange-100 rounded-full animate-pulse z-0"></div>
+                    <div class="absolute -inset-3 bg-orange-100 rounded-full animate-pulse z-0"></div>
                 </div>
 
-                <!-- Content -->
-                <h2 class="text-4xl md:text-6xl text-maroon mb-6 leading-tight">Explore the <br class="md:hidden"> Authentic Menu</h2>
+                <h2 class="text-3xl md:text-6xl text-maroon mb-4 md:mb-6 leading-tight">Explore the <br> Authentic Menu</h2>
                 
-                <p class="serif-body text-xl md:text-2xl mb-12 text-stone-600 leading-relaxed max-w-2xl mx-auto italic">
-                    Discover the regional specialties from across 28 States and 8 Union Territories. A journey from the Himalayan spices to the coastal delicacies.
+                <p class="serif-body text-base md:text-2xl mb-10 md:mb-12 text-stone-600 leading-relaxed max-w-2xl mx-auto italic">
+                    Discover regional specialties from across 28 States and 8 UTs. A journey from Himalayan spices to coastal delicacies.
                 </p>
 
-                <!-- Highlights -->
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-16 w-full max-w-3xl">
-                    <div class="p-4 rounded-2xl bg-orange-50 border border-orange-100 flex flex-col items-center">
-                        <i data-lucide="leaf" class="text-orange-600 mb-2 w-5 h-5"></i>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 md:mb-16 w-full max-w-3xl">
+                    <div class="p-4 rounded-xl bg-orange-50 border border-orange-100 flex items-center md:flex-col gap-3 md:gap-2">
+                        <i data-lucide="leaf" class="text-orange-600 w-5 h-5"></i>
                         <span class="text-[10px] font-bold uppercase tracking-widest text-stone-500">100% Organic</span>
                     </div>
-                    <div class="p-4 rounded-2xl bg-orange-50 border border-orange-100 flex flex-col items-center">
-                        <i data-lucide="map" class="text-orange-600 mb-2 w-5 h-5"></i>
+                    <div class="p-4 rounded-xl bg-orange-50 border border-orange-100 flex items-center md:flex-col gap-3 md:gap-2">
+                        <i data-lucide="map" class="text-orange-600 w-5 h-5"></i>
                         <span class="text-[10px] font-bold uppercase tracking-widest text-stone-500">28+ States</span>
                     </div>
-                    <div class="p-4 rounded-2xl bg-orange-50 border border-orange-100 flex flex-col items-center col-span-2 md:col-span-1">
-                        <i data-lucide="award" class="text-orange-600 mb-2 w-5 h-5"></i>
+                    <div class="p-4 rounded-xl bg-orange-50 border border-orange-100 flex items-center md:flex-col gap-3 md:gap-2">
+                        <i data-lucide="award" class="text-orange-600 w-5 h-5"></i>
                         <span class="text-[10px] font-bold uppercase tracking-widest text-stone-500">Authentic Recipes</span>
                     </div>
                 </div>
 
-                <!-- CTA Button -->
-                <button onclick="openMenu()" class="btn-primary group px-12 py-6 rounded-2xl text-xl font-bold gap-4 hover:shadow-2xl transition-all duration-500">
-                    <i data-lucide="file-text" class="group-hover:rotate-12 transition-transform"></i> 
-                    Check Digital Menu (PDF)
+                <button onclick="openMenu()" class="btn-primary w-full md:w-auto px-10 py-5 md:px-12 md:py-6 rounded-2xl text-lg md:text-xl font-bold gap-4">
+                    <i data-lucide="file-text"></i> 
+                    Open Digital Menu
                 </button>
 
-                <p class="mt-8 text-xs text-stone-400 font-medium">Available for download & offline viewing</p>
+                <p class="mt-6 text-[10px] text-stone-400 font-medium uppercase tracking-widest">Official PDF • Available Offline</p>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-[#1a1310] text-stone-400 py-20 px-6">
+    <footer class="bg-[#1a1310] text-stone-400 py-12 md:py-20 px-6">
         <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-4 gap-12 pb-16 border-b border-stone-800">
-                <div class="col-span-1 md:col-span-2">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 pb-12 md:pb-16 border-b border-stone-800">
+                <div class="md:col-span-2">
                     <div class="flex items-center gap-3 mb-6">
-                        <img src="https://aniketvermawork-beep.github.io/logo/image.png" alt="Logo" class="h-12 w-auto brightness-0 invert opacity-80">
-                        <h4 class="text-white font-bold text-xl tracking-wide">Ministry of Rural Development</h4>
+                        <img src="https://aniketvermawork-beep.github.io/logo/image.png" alt="Logo" class="h-10 w-auto brightness-0 invert opacity-80">
+                        <h4 class="text-white font-bold text-lg tracking-wide uppercase">MoRD, Govt of India</h4>
                     </div>
-                    <p class="text-stone-500 max-w-sm leading-relaxed">
-                        An initiative to promote India's diverse culinary traditions and rural heritage on a national stage.
+                    <p class="text-sm text-stone-500 max-w-sm leading-relaxed">
+                        Promoting India's diverse culinary traditions and rural heritage on a national stage.
                     </p>
                 </div>
                 <div>
-                    <h5 class="text-white font-bold uppercase text-xs tracking-widest mb-6 border-l-2 border-orange-500 pl-4">The Event</h5>
-                    <ul class="space-y-4 text-sm">
-                        <li>Gurugram 2026</li>
-                        <li>Feb 10 – Feb 26</li>
+                    <h5 class="text-white font-bold uppercase text-[10px] tracking-widest mb-4 border-l-2 border-orange-500 pl-3">Venue</h5>
+                    <ul class="space-y-2 text-xs">
                         <li>Leisure Valley Grounds</li>
                         <li>Sector 29, Gurugram</li>
+                        <li>Haryana, 122001</li>
                     </ul>
                 </div>
                 <div>
-                    <h5 class="text-white font-bold uppercase text-xs tracking-widest mb-6 border-l-2 border-orange-500 pl-4">Resources</h5>
-                    <ul class="space-y-4 text-sm">
-                        <li><a href="https://drive.google.com/file/d/1az7Qhl2H0J26S8xuTtqmoQAl52znQ3qg/view?usp=drive_link" target="_blank" class="hover:text-white transition-colors">Digital Menu Guide</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Venue Map</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Contact Information</a></li>
+                    <h5 class="text-white font-bold uppercase text-[10px] tracking-widest mb-4 border-l-2 border-orange-500 pl-3">Links</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" onclick="openMenu(); return false;" class="hover:text-white transition-colors">Digital Menu Guide</a></li>
+                        <li><a href="#dates" class="hover:text-white transition-colors">Event Schedule</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="flex flex-col md:flex-row justify-between items-center pt-10 gap-6">
-                <p class="text-[10px] text-stone-600 uppercase tracking-widest">
-                    &copy; 2026 Ministry of Rural Development, Govt. of India.
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 gap-6 text-center">
+                <p class="text-[9px] text-stone-600 uppercase tracking-widest">
+                    &copy; 2026 Ministry of Rural Development.
                 </p>
-                <div class="flex gap-6">
+                <div class="flex gap-8">
                     <i data-lucide="instagram" class="w-4 h-4 hover:text-white cursor-pointer"></i>
                     <i data-lucide="twitter" class="w-4 h-4 hover:text-white cursor-pointer"></i>
                     <i data-lucide="facebook" class="w-4 h-4 hover:text-white cursor-pointer"></i>
@@ -268,65 +249,14 @@
         </div>
     </footer>
 
-    <!-- PDF Modal -->
-    <div id="menuModal" class="p-4 md:p-10 flex flex-col">
-        <div class="max-w-6xl mx-auto w-full h-full flex flex-col">
-            <div class="flex justify-between items-center text-white mb-6">
-                <div class="flex items-center gap-4">
-                    <i data-lucide="file-text" class="text-orange-400"></i>
-                    <div>
-                        <h3 class="text-2xl font-bold">Official Culinary Guide</h3>
-                        <p class="text-xs text-stone-400 uppercase tracking-widest">Ministry of Rural Development • 2026</p>
-                    </div>
-                </div>
-                <button onclick="closeMenu()" class="p-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors">
-                    <i data-lucide="x" class="w-6 h-6"></i>
-                </button>
-            </div>
-            
-            <div class="flex-grow bg-white rounded-2xl overflow-hidden relative shadow-2xl">
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-12">
-                    <div class="w-24 h-24 bg-orange-50 rounded-3xl flex items-center justify-center text-maroon mb-8 shadow-inner">
-                        <i data-lucide="book-open" class="w-12 h-12"></i>
-                    </div>
-                    <h4 class="text-3xl font-bold text-stone-800 mb-3">Authentic Rural Menu.pdf</h4>
-                    <p class="text-stone-500 mb-10 max-w-md text-lg italic serif-body">A comprehensive digital guide featuring regional state-wise delicacies and culinary stories.</p>
-                    
-                    <div class="flex flex-col sm:flex-row gap-4 w-full max-w-md">
-                        <a href="https://drive.google.com/file/d/1az7Qhl2H0J26S8xuTtqmoQAl52znQ3qg/view?usp=drive_link" target="_blank" class="flex-1 bg-maroon text-white px-8 py-4 rounded-xl flex items-center justify-center gap-3 font-bold hover:bg-orange-600 transition-colors shadow-lg">
-                            <i data-lucide="external-link"></i> View Menu
-                        </a>
-                        <a href="https://drive.google.com/file/d/1az7Qhl2H0J26S8xuTtqmoQAl52znQ3qg/view?usp=drive_link" target="_blank" class="flex-1 border-2 border-stone-200 text-stone-700 px-8 py-4 rounded-xl flex items-center justify-center gap-3 font-bold hover:bg-stone-50 transition-colors">
-                            <i data-lucide="download"></i> Download
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script>
         lucide.createIcons();
 
-        const modal = document.getElementById('menuModal');
+        const pdfUrl = "https://drive.google.com/file/d/1az7Qhl2H0J26S8xuTtqmoQAl52znQ3qg/view?usp=drive_link";
         
         function openMenu() {
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
+            window.open(pdfUrl, '_blank');
         }
-
-        function closeMenu() {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeMenu();
-        });
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeMenu();
-        });
     </script>
 </body>
 </html>
